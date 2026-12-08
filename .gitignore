@@ -1,0 +1,19 @@
+# the built binary
+/cda-coop-compliance-surplus-ledger
+/cda-coop-compliance-surplus-ledger.exe
+
+# the cooperative's register — member names and capital, never commit it
+*-data.json
+*-data.json.tmp-*
+*.ics
+surplus-allocation-*.csv
+
+# local scratch
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

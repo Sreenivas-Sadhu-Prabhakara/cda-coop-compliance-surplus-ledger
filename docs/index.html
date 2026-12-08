@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>CDA Coop Compliance &amp; Surplus Ledger · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for Philippine cooperatives: a CDA annual reporting calendar with reminders, a member share capital ledger, and a net surplus allocation and patronage refund calculator under RA 9520.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Coop Compliance &amp; Surplus <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Agriculture · Philippines</p>
+    <h1>CDA compliance calendar and net surplus ledger for cooperatives</h1>
+    <p class="lede">An agri cooperative registered with the Cooperative Development Authority files its annual reports every year, keeps every member's share capital straight, and divides each year's net surplus into the statutory funds, interest on share capital and patronage refunds. Miss the reports and the cooperative loses its good standing; get the allocation wrong and members are paid the wrong amounts. This tool keeps all three in one place, on your own machine.</p>
+    <div class="who">
+      <span class="pill">Agri cooperative secretaries and treasurers</span>
+      <span class="pill reg">RA 9520 · Cooperative Development Authority</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p><strong>A reporting calendar with reminders.</strong> Every obligation the cooperative carries — the regular general assembly, the Cooperative Annual Progress Report, the audited financial statements, the social audit and performance audit reports, the list of officers and trainings, paying out the year's refunds, and certificates with their own expiry dates — is laid out for the fiscal year with its due date and the days left. Rows turn amber at 60 and 30 days and red at 7, or at whatever reminder points you set. Mark each one filed with the date and the acknowledgement reference. Download the open due dates as an <code>.ics</code> file and the reminders fire on your phone's own calendar, without this tool running.</p>
+
+    <p><strong>A member share capital ledger.</strong> Subscriptions, payments and withdrawals, member by member, each with its OR or voucher number. The ledger refuses an entry that would leave a member with more paid up than subscribed, or a withdrawal larger than what was paid in — including a back-dated entry that would break a later one. It shows each member's statement of account, the totals, the paid-up ratio, and flags any member holding more than the limit for one member, or a member who has left with capital still on the books.</p>
+
+    <p><strong>A net surplus allocation and patronage refund calculator.</strong> Enter the year's net surplus from the audited statements and each member's patronage; the tool takes average paid-up capital straight from the ledger. It applies the statutory funds, checks the percentages against the bounds, splits the rest between interest on share capital and patronage refund at the general assembly's ratio, and shares each pool among members to the centavo. The result prints and downloads as a CSV for the board.</p>
+
+    <h2>Who it's for</h2>
+    <p>Secretaries, treasurers, bookkeepers and board members of primary cooperatives in the Philippines — farmers' and agrarian reform beneficiary cooperatives, multi-purpose and marketing cooperatives — who keep the books on paper or in a spreadsheet and want the reporting dates and the year-end distribution done right without a subscription to anything.</p>
+
+    <h2>The rules it implements</h2>
+
+    <h3>Distribution of net surplus — RA 9520, Article 86</h3>
+    <p>The <strong>Philippine Cooperative Code of 2008 (Republic Act No. 9520)</strong> sets the order in which net surplus is distributed. The tool ships these figures as its defaults and checks the year's percentages against them:</p>
+    <ul>
+      <li><strong>Reserve fund — at least 10%</strong> of net surplus; <strong>at least 50% in the first five years</strong> after registration. The tool works the first five years out from your registration date, and counts a year that straddles the fifth anniversary as inside it, the cautious reading.</li>
+      <li><strong>Education and training fund — not more than 10%.</strong> Half of it may be remitted to a union or federation; the tool shows that half separately as part of the fund.</li>
+      <li><strong>Community development fund — at least 3%.</strong></li>
+      <li><strong>Optional fund</strong> (land and building, and other necessary funds) — <strong>not more than 7%.</strong></li>
+      <li><strong>The remainder</strong> goes to members as <strong>interest on share capital</strong>, which the Code says shall not exceed the normal rate of return on investments, and <strong>patronage refunds</strong> in proportion to each member's patronage.</li>
+    </ul>
+    <p>Every one of these bounds is an editable setting, labelled <em>check current rules</em>, so a later CDA rule or your own by-laws can be followed without changing the code.</p>
+
+    <h3>Annual reports to the CDA</h3>
+    <p>RA 9520 requires a cooperative to submit its annual reports to the Cooperative Development Authority <strong>within 120 days from the end of every calendar year</strong> — the Cooperative Annual Progress Report, the social audit and performance audit reports, the audited financial statements, and the list of officers and trainings undertaken. Those five rows are marked as coming from the statute. The CDA changes its forms and filing channels by memorandum circular, so confirm the current list with your CDA extension office.</p>
+
+    <h3>Share capital limits</h3>
+    <p>RA 9520 limits how much of a primary cooperative's share capital one member may hold to <strong>ten per cent</strong>, and its registration requirements call for at least <strong>a quarter of subscribed capital paid up</strong> and <strong>₱15,000 paid-up capital</strong>. All three are settings, defaulting to those figures; the ten per cent check is made against total paid-up capital.</p>
+
+    <h2>Worked example</h2>
+    <p>A calendar-year cooperative registered in 2018 — past its first five years — has three members and closes fiscal year 2025 with a net surplus of <strong>₱120,000</strong>. The general assembly sets the funds at their statutory figures, gives 30% of the remainder to interest on share capital, and caps interest at 10% a year.</p>
+    <ul>
+      <li>Ana has paid up ₱100,000 all year; Ben ₱50,000 all year; Carla joined and paid ₱60,000 on 10 July, so her capital counts for six month-ends — an average of ₱30,000. Average paid-up capital: <strong>₱180,000</strong>.</li>
+      <li>Patronage: Ana ₱400,000, Ben ₱200,000, Carla ₱150,000. Business with non-members: ₱250,000.</li>
+    </ul>
+    <pre>Net surplus                                   ₱120,000.00
+  Reserve fund            10%                  ₱12,000.00
+  Education and training  10%                  ₱12,000.00  (₱6,000 may go to a federation)
+  Community development    3%                   ₱3,600.00
+  Optional fund            7%                   ₱8,400.00
+Remainder                                      ₱84,000.00
+  Interest on capital, 30% of remainder        ₱25,200.00
+    capped at 10% of ₱180,000 average           ₱18,000.00  → ₱7,200 moves to refunds
+  Patronage refund                             ₱66,000.00
+    earned on non-member business (25%)         ₱16,500.00  → reserve fund
+    to members                                  ₱49,500.00  (₱6.60 per ₱100 of patronage)
+
+Member          Avg capital   Patronage   Interest    Refund      Total
+M-001 Ana       ₱100,000      ₱400,000    ₱10,000     ₱26,400     ₱36,400
+M-002 Ben        ₱50,000      ₱200,000     ₱5,000     ₱13,200     ₱18,200
+M-003 Carla      ₱30,000      ₱150,000     ₱3,000      ₱9,900     ₱12,900</pre>
+    <p>Funds ₱52,500 (reserve now ₱28,500) plus members ₱67,500 is ₱120,000: every centavo is in exactly one place. This exact example is one of the tool's tests.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre>git clone https://github.com/Sreenivas-Sadhu-Prabhakara/cda-coop-compliance-surplus-ledger
+cd cda-coop-compliance-surplus-ledger
+go build -o cda-coop-compliance-surplus-ledger .
+./cda-coop-compliance-surplus-ledger
+
+# choose a different port or data file
+./cda-coop-compliance-surplus-ledger -addr 127.0.0.1:8135 -data ~/coop.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so nobody else on the network can reach it unless you deliberately change <code>-addr</code>. Start under <strong>Cooperative &amp; settings</strong> with the name, the registration date and the month your fiscal year ends; then add members and their ledger entries.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat"><h3>Worst-first calendar</h3><p>Overdue, then due very soon, then due soon, then undated, then upcoming, then filed. The due date itself is not yet late.</p></div>
+      <div class="feat"><h3>Reminders on your phone</h3><p>An .ics download with an alarm at each reminder point for every open due date. No account, no server.</p></div>
+      <div class="feat"><h3>A ledger that won't go wrong</h3><p>Every entry is replayed against the member's whole history before it is accepted, so back-dated mistakes are caught.</p></div>
+      <div class="feat"><h3>Average capital from the ledger</h3><p>Month-end paid-up balances across the fiscal year; no separate spreadsheet of share-months.</p></div>
+      <div class="feat"><h3>Exact to the centavo</h3><p>Integer centavos throughout, and largest-remainder sharing so the member lines add up to the pool exactly.</p></div>
+      <div class="feat"><h3>Rules checked, not assumed</h3><p>A reserve below the floor or a training fund above the cap is refused with the reason, before anyone is paid.</p></div>
+    </div>
+
+    <h2>What it stores</h2>
+    <p>One JSON file at the path given by <code>-data</code>, written with owner-only permissions and atomically — to a temporary file, then renamed into place — so an interrupted save cannot corrupt what you had. Back it up by copying that file. The tool makes <strong>no outbound network call of any kind</strong>: no telemetry, no update check, no third-party script or font, no connection to any CDA or BIR system.</p>
+
+    <details class="assumptions">
+      <summary>Every figure, and what it is based on</summary>
+      <p><strong>Fund percentages and bounds (10 / 10 / 3 / 7, 50% reserve in the first five years).</strong> RA 9520, Article 86. Editable.</p>
+      <p><strong>120 days after year end for the CDA reports.</strong> RA 9520's annual reports requirement, counted from the end of the calendar year. If your fiscal year does not end in December, set each row's days to reach the right date.</p>
+      <p><strong>90 days for the general assembly, 150 days for paying out.</strong> Placeholders, marked <em>check current rules</em>: the assembly date is fixed in your by-laws, and the payout date is the assembly's resolution.</p>
+      <p><strong>Interest-on-capital share of 30%.</strong> A placeholder for the general assembly's own decision. Not a rule.</p>
+      <p><strong>Non-member patronage refund to the reserve fund.</strong> A switch, on by default, marked <em>check current rules</em>. Your by-laws and the CDA's current rules decide.</p>
+      <p><strong>Average capital on month-end balances.</strong> One common convention for "average share months". If your by-laws use a cut-off day or daily balances, the figures will differ.</p>
+      <p><strong>Reminders at 60, 30 and 7 days.</strong> This tool's own convention. Change them.</p>
+      <p><strong>Certificate of Compliance and BIR Certificate of Tax Exemption.</strong> No validity period is shipped; type in the dates printed on your own certificates.</p>
+    </details>
+
+    <div class="note">
+      <p>This is a planning and bookkeeping aid. It is not legal or accounting advice, it files nothing with the CDA or the BIR, and it knows only what you type in. Fees, fines for late reports, tax treatment and the CDA's current reporting forms are not in it. Confirm every requirement with your CDA extension office and your external auditor before you act on it.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://github.com/Sreenivas-Sadhu-Prabhakara/cda-coop-compliance-surplus-ledger">Source</a> · <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

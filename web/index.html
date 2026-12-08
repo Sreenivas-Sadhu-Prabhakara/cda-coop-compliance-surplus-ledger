@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>CDA Coop Compliance &amp; Surplus Ledger · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Coop Compliance &amp; Surplus <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your register is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Agriculture · Philippines</p>
+    <h1>CDA compliance calendar and net surplus ledger for cooperatives</h1>
+    <p class="lede">Keep the annual CDA reports on a calendar with reminders, keep every member's share capital on one ledger, and work out the year's allocation of net surplus — statutory funds, interest on share capital and patronage refunds — to the centavo.</p>
+    <div class="who">
+      <span class="pill">Coop secretaries and treasurers</span>
+      <span class="pill reg">RA 9520 · Cooperative Development Authority</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <div class="siteline">
+    <div class="field">
+      <span class="lbl">Cooperative</span>
+      <p class="coopname" id="coop-line"></p>
+    </div>
+    <div class="field">
+      <label for="fy">Fiscal year <span class="hint">named by the year it ends in</span></label>
+      <div class="inp"><input type="number" id="fy" min="1900" max="2200" step="1"></div>
+    </div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="calendar" aria-pressed="true">CDA calendar</button>
+    <button type="button" data-tab="members" aria-pressed="false">Members &amp; share capital</button>
+    <button type="button" data-tab="surplus" aria-pressed="false">Net surplus allocation</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Cooperative &amp; settings</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── calendar ───────── -->
+  <section class="card panel" id="panel-calendar">
+    <h2>Reporting calendar for the fiscal year</h2>
+    <div class="row2 narrow">
+      <div class="field">
+        <label for="asof">As of <span class="hint">today, or look ahead</span></label>
+        <div class="inp"><input type="date" id="asof"></div>
+      </div>
+      <div class="field">
+        <span class="lbl">&nbsp;</span>
+        <a class="btn ghost" id="ics-link" href="#" download>Download reminders (.ics)</a>
+      </div>
+    </div>
+    <div class="counts" id="cal-counts"></div>
+    <div class="tablewrap">
+      <table class="breakdown board" id="cal-table">
+        <thead><tr><th>Status</th><th>What</th><th>Authority</th><th>Due</th><th class="num">Days</th><th>Filed</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">Red is overdue or inside the last reminder; amber is inside an earlier reminder or has no date recorded. A row marked <span class="basis convention">check current rules</span> is a placeholder period or a date you type in from your own papers. The .ics file holds every open due date with an alarm at each reminder point; import it into your phone's calendar and the reminders fire without this tool running.</p>
+
+    <h3 class="sub">Add or change an obligation</h3>
+    <form id="ob-form" class="ob-form">
+      <div class="row3">
+        <div class="field"><label for="ob-id">Short id <span class="hint">lower-case, e.g. lgu-permit</span></label><input type="text" id="ob-id" required></div>
+        <div class="field"><label for="ob-title">Title</label><input type="text" id="ob-title" required></div>
+        <div class="field"><label for="ob-auth">Authority</label><input type="text" id="ob-auth"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="ob-kind">Falls due</label>
+          <select id="ob-kind"><option value="annual">Days after each fiscal year end</option><option value="dated">On a date I type in</option></select></div>
+        <div class="field" id="ob-offset-field"><label for="ob-offset">Days after year end</label><input type="number" id="ob-offset" min="0" max="366" value="120"></div>
+        <div class="field" id="ob-due-field" hidden><label for="ob-due">Due on</label><div class="inp"><input type="date" id="ob-due"></div></div>
+      </div>
+      <div class="field"><label for="ob-basis">Basis <span class="hint">where the requirement comes from</span></label><input type="text" id="ob-basis"></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save obligation</button></div>
+    </form>
+  </section>
+
+  <!-- ───────── members ───────── -->
+  <section class="card panel" id="panel-members" hidden>
+    <h2>Share capital</h2>
+    <div class="row2 narrow">
+      <div class="field">
+        <label for="cap-asof">Balances as of</label>
+        <div class="inp"><input type="date" id="cap-asof"></div>
+      </div>
+    </div>
+    <div class="counts" id="cap-counts"></div>
+    <ul class="findings" id="cap-findings"></ul>
+    <div class="tablewrap">
+      <table class="breakdown board" id="cap-table">
+        <thead><tr><th>No.</th><th>Member</th><th class="num">Subscribed</th><th class="num">Paid up</th><th class="num">Unpaid</th><th class="num">Share</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="cap-empty" hidden>No members yet. Add the first one below.</p>
+
+    <div class="split">
+      <form id="member-form">
+        <h3 class="sub">Add or update a member</h3>
+        <div class="row2">
+          <div class="field"><label for="m-id">Member no.</label><input type="text" id="m-id" required></div>
+          <div class="field"><label for="m-name">Name</label><input type="text" id="m-name" required></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="m-joined">Joined</label><div class="inp"><input type="date" id="m-joined"></div></div>
+          <div class="field"><label for="m-left">Left <span class="hint">blank if still a member</span></label><div class="inp"><input type="date" id="m-left"></div></div>
+        </div>
+        <div class="btnrow"><button class="btn primary" type="submit">Save member</button></div>
+      </form>
+
+      <form id="txn-form">
+        <h3 class="sub">Record a ledger entry</h3>
+        <div class="row2">
+          <div class="field"><label for="t-member">Member</label><select id="t-member" required></select></div>
+          <div class="field"><label for="t-kind">Entry</label>
+            <select id="t-kind"><option value="subscription">Subscription</option><option value="payment">Payment (paid-up)</option><option value="withdrawal">Withdrawal</option></select></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="t-date">Date</label><div class="inp"><input type="date" id="t-date" required></div></div>
+          <div class="field"><label for="t-amount">Amount</label><div class="inp has-pre"><span class="pre">₱</span><input type="text" id="t-amount" inputmode="decimal" required></div></div>
+        </div>
+        <div class="field"><label for="t-ref">Reference <span class="hint">OR or voucher number</span></label><input type="text" id="t-ref"></div>
+        <div class="btnrow"><button class="btn primary" type="submit">Record entry</button></div>
+      </form>
+    </div>
+
+    <div id="statement" hidden>
+      <h3 class="sub" id="statement-title"></h3>
+      <div class="tablewrap">
+        <table class="breakdown board" id="statement-table">
+          <thead><tr><th>#</th><th>Date</th><th>Entry</th><th class="num">Amount</th><th>Ref</th><th class="num">Subscribed</th><th class="num">Paid up</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── surplus ───────── -->
+  <section class="card panel" id="panel-surplus" hidden>
+    <h2>Allocation of net surplus</h2>
+    <form id="year-form">
+      <div class="row2">
+        <div class="field"><label for="y-net">Net surplus for the year <span class="hint">from the audited statements</span></label><div class="inp has-pre"><span class="pre">₱</span><input type="text" id="y-net" inputmode="decimal"></div></div>
+        <div class="field"><label for="y-nonmember">Business with non-members <span class="hint">sales, purchases or loans</span></label><div class="inp has-pre"><span class="pre">₱</span><input type="text" id="y-nonmember" inputmode="decimal"></div></div>
+      </div>
+      <p class="hint" id="y-five"></p>
+      <div class="rules">
+        <div class="field"><label for="r-reserve">Reserve fund %</label><input type="text" id="r-reserve" inputmode="decimal"></div>
+        <div class="field"><label for="r-etf">Education &amp; training fund %</label><input type="text" id="r-etf" inputmode="decimal"></div>
+        <div class="field"><label for="r-cdf">Community development fund %</label><input type="text" id="r-cdf" inputmode="decimal"></div>
+        <div class="field"><label for="r-optional">Optional fund %</label><input type="text" id="r-optional" inputmode="decimal"></div>
+        <div class="field"><label for="r-iscShare">Of the rest, to interest on capital %</label><input type="text" id="r-iscShare" inputmode="decimal"></div>
+        <div class="field"><label for="r-iscRateCap">Interest rate cap % a year <span class="hint">0 = none</span></label><input type="text" id="r-iscRateCap" inputmode="decimal"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="r-nonmember"> Patronage refund earned on non-member business goes to the reserve fund <span class="basis convention">check current rules</span></label>
+      <details class="assumptions">
+        <summary>Statutory bounds (editable — check current rules)</summary>
+        <div class="rules">
+          <div class="field"><label for="r-reserveMin">Reserve at least %</label><input type="text" id="r-reserveMin" inputmode="decimal"></div>
+          <div class="field"><label for="r-reserveMinFirst5">Reserve at least, first 5 years %</label><input type="text" id="r-reserveMinFirst5" inputmode="decimal"></div>
+          <div class="field"><label for="r-etfMax">Training fund at most %</label><input type="text" id="r-etfMax" inputmode="decimal"></div>
+          <div class="field"><label for="r-cdfMin">Community fund at least %</label><input type="text" id="r-cdfMin" inputmode="decimal"></div>
+          <div class="field"><label for="r-optionalMax">Optional fund at most %</label><input type="text" id="r-optionalMax" inputmode="decimal"></div>
+          <div class="field"><label for="r-etfFederation">Training fund remittable to federation %</label><input type="text" id="r-etfFederation" inputmode="decimal"></div>
+        </div>
+      </details>
+
+      <h3 class="sub">Each member's patronage for the year</h3>
+      <p class="hint">The business each member did with the cooperative — produce sold through it, inputs bought from it, interest paid on loans — in whatever measure your by-laws use for patronage refunds. Average paid-up capital is worked out from the share capital ledger.</p>
+      <div class="tablewrap">
+        <table class="breakdown board" id="pat-table">
+          <thead><tr><th>No.</th><th>Member</th><th class="num">Average paid-up capital</th><th>Patronage</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save and allocate</button></div>
+    </form>
+
+    <div id="alloc-out"></div>
+  </section>
+
+  <!-- ───────── settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Cooperative and settings</h2>
+    <form id="settings-form">
+      <div class="row2">
+        <div class="field"><label for="s-name">Cooperative name</label><input type="text" id="s-name"></div>
+        <div class="field"><label for="s-reg">CDA registration no.</label><input type="text" id="s-reg"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="s-registered">Registered on <span class="hint">sets the first-five-years reserve floor</span></label><div class="inp"><input type="date" id="s-registered"></div></div>
+        <div class="field"><label for="s-fyend">Fiscal year ends</label><select id="s-fyend"></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="s-tiers">Reminders, days before due <span class="hint">comma separated</span></label><input type="text" id="s-tiers"></div>
+        <div class="field"><label for="s-maxhold">Most one member may hold, % of paid-up</label><input type="text" id="s-maxhold" inputmode="decimal"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="s-minratio">Paid-up at least, % of subscribed</label><input type="text" id="s-minratio" inputmode="decimal"></div>
+        <div class="field"><label for="s-minpaid">Minimum paid-up capital</label><div class="inp has-pre"><span class="pre">₱</span><input type="text" id="s-minpaid" inputmode="decimal"></div></div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save settings</button></div>
+    </form>
+    <p class="note">The capital thresholds default to the figures in RA 9520 — ten per cent for one member's holding, a quarter of subscribed capital paid up, ₱15,000 minimum paid-up — and can be changed if a later CDA rule or your type of cooperative sets others. Check current rules.</p>
+    <p class="hint">Data file: <code id="data-file-full"></code>. Back it up by copying that one file. Nothing is sent anywhere.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed · not legal or accounting advice</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
